@@ -1,0 +1,27 @@
+@model Member
+@{
+    ViewData["Title"] = "Member Details";
+}
+
+<div class="page-title">
+    <h1 class="h3">@Model.Name</h1>
+    <div class="action-row">
+        <a asp-action="MemberEdit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+        <a asp-action="Index" class="btn btn-outline-secondary">Back</a>
+    </div>
+</div>
+
+<div class="details-card">
+    <dl class="row mb-0">
+        <dt class="col-sm-3">Email</dt><dd class="col-sm-9">@Model.Email</dd>
+        <dt class="col-sm-3">Phone</dt><dd class="col-sm-9">@Model.Phone</dd>
+        <dt class="col-sm-3">Gender</dt><dd class="col-sm-9">@Model.Gender</dd>
+        <dt class="col-sm-3">Date of Birth</dt><dd class="col-sm-9">@Model.DateOfBirth.ToString("d")</dd>
+        <dt class="col-sm-3">Address</dt><dd class="col-sm-9">@Model.Address.BuildingNumber, @Model.Address.Street, @Model.Address.City</dd>
+        <dt class="col-sm-3">Join Date</dt><dd class="col-sm-9">@Model.JoinDate.ToString("g")</dd>
+        <dt class="col-sm-3">Active Membership</dt>
+        <dd class="col-sm-9">
+            @(Model.Memberships.Any(x => x.EndDate > DateTime.Now) ? "Yes" : "No")
+        </dd>
+    </dl>
+</div>

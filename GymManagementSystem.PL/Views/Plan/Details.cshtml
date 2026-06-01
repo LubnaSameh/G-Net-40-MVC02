@@ -1,0 +1,22 @@
+@model Plan
+@{
+    ViewData["Title"] = "Plan Details";
+}
+
+<div class="page-title">
+    <h1 class="h3">@Model.Name</h1>
+    <div class="action-row">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+        <a asp-action="Index" class="btn btn-outline-secondary">Back</a>
+    </div>
+</div>
+
+<div class="details-card">
+    <dl class="row mb-0">
+        <dt class="col-sm-3">Description</dt><dd class="col-sm-9">@Model.Description</dd>
+        <dt class="col-sm-3">Duration</dt><dd class="col-sm-9">@Model.DurationDays days</dd>
+        <dt class="col-sm-3">Price</dt><dd class="col-sm-9">@Model.Price.ToString("C")</dd>
+        <dt class="col-sm-3">Status</dt><dd class="col-sm-9">@(Model.IsActive ? "Active" : "Inactive")</dd>
+        <dt class="col-sm-3">Active Memberships</dt><dd class="col-sm-9">@Model.Memberships.Count(x => x.EndDate > DateTime.Now)</dd>
+    </dl>
+</div>

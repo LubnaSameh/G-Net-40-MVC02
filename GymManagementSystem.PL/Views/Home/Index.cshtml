@@ -1,0 +1,45 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="page-title">
+    <div>
+        <h1 class="h3 mb-1">Gym Dashboard</h1>
+        <p class="text-muted mb-0">Members, plans, sessions, bookings, and memberships in one MVC system.</p>
+    </div>
+    <a asp-controller="MemberSession" asp-action="Create" class="btn btn-primary">Book Session</a>
+</div>
+
+@if (ViewBag.DatabaseWarning is string warning)
+{
+    <div class="alert alert-warning">@warning</div>
+}
+
+<div class="row g-3">
+    <div class="col-md-4 col-xl-2">
+        <div class="card card-metric"><div class="card-body"><div class="text-muted small">Members</div><div class="h3">@Model.MembersCount</div></div></div>
+    </div>
+    <div class="col-md-4 col-xl-2">
+        <div class="card card-metric"><div class="card-body"><div class="text-muted small">Trainers</div><div class="h3">@Model.TrainersCount</div></div></div>
+    </div>
+    <div class="col-md-4 col-xl-2">
+        <div class="card card-metric"><div class="card-body"><div class="text-muted small">Active Plans</div><div class="h3">@Model.ActivePlansCount</div></div></div>
+    </div>
+    <div class="col-md-4 col-xl-2">
+        <div class="card card-metric"><div class="card-body"><div class="text-muted small">Upcoming</div><div class="h3">@Model.UpcomingSessionsCount</div></div></div>
+    </div>
+    <div class="col-md-4 col-xl-2">
+        <div class="card card-metric"><div class="card-body"><div class="text-muted small">Memberships</div><div class="h3">@Model.ActiveMembershipsCount</div></div></div>
+    </div>
+    <div class="col-md-4 col-xl-2">
+        <div class="card card-metric"><div class="card-body"><div class="text-muted small">Bookings</div><div class="h3">@Model.BookingsCount</div></div></div>
+    </div>
+</div>
+
+<div class="row g-3 mt-2">
+    <div class="col-md-6 col-lg-3"><a class="btn btn-outline-primary w-100" asp-controller="Member" asp-action="Create">Add Member</a></div>
+    <div class="col-md-6 col-lg-3"><a class="btn btn-outline-primary w-100" asp-controller="Trainer" asp-action="Create">Add Trainer</a></div>
+    <div class="col-md-6 col-lg-3"><a class="btn btn-outline-primary w-100" asp-controller="Session" asp-action="Create">Create Session</a></div>
+    <div class="col-md-6 col-lg-3"><a class="btn btn-outline-primary w-100" asp-controller="MemberPlan" asp-action="Create">Assign Plan</a></div>
+</div>

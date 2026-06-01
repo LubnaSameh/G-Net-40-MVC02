@@ -1,0 +1,19 @@
+@model Member
+@{
+    ViewData["Title"] = "Health Record";
+}
+
+<div class="page-title">
+    <h1 class="h3">@Model.Name Health Record</h1>
+    <a asp-action="MemberDetails" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Back</a>
+</div>
+
+<div class="details-card">
+    <dl class="row mb-0">
+        <dt class="col-sm-3">Height</dt><dd class="col-sm-9">@Model.HealthRecord.Height cm</dd>
+        <dt class="col-sm-3">Weight</dt><dd class="col-sm-9">@Model.HealthRecord.Weight kg</dd>
+        <dt class="col-sm-3">Blood Type</dt><dd class="col-sm-9">@Model.HealthRecord.BloodType</dd>
+        <dt class="col-sm-3">Note</dt><dd class="col-sm-9">@Model.HealthRecord.Note</dd>
+        <dt class="col-sm-3">Last Update</dt><dd class="col-sm-9">@Model.HealthRecord.LastUpdate.ToString("g")</dd>
+    </dl>
+</div>

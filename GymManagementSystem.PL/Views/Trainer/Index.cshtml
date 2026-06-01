@@ -1,0 +1,43 @@
+@model IEnumerable<Trainer>
+@{
+    ViewData["Title"] = "Trainers";
+}
+
+<div class="page-title">
+    <h1 class="h3">Trainers</h1>
+    <a asp-action="Create" class="btn btn-primary">Add Trainer</a>
+</div>
+
+<div class="table-card">
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Specialty</th>
+                <th>Hire Date</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Email</td>
+                <td>@item.Phone</td>
+                <td>@item.Specialties</td>
+                <td>@item.HireDate.ToString("d")</td>
+                <td class="text-end">
+                    <div class="action-row justify-content-end">
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Details</a>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                    </div>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

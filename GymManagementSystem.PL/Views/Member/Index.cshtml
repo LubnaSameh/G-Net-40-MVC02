@@ -1,0 +1,44 @@
+@model IEnumerable<Member>
+@{
+    ViewData["Title"] = "Members";
+}
+
+<div class="page-title">
+    <h1 class="h3">Members</h1>
+    <a asp-action="Create" class="btn btn-primary">Add Member</a>
+</div>
+
+<div class="table-card">
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Join Date</th>
+                <th>Health</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Email</td>
+                <td>@item.Phone</td>
+                <td>@item.JoinDate.ToString("d")</td>
+                <td>@item.HealthRecord.Height cm / @item.HealthRecord.Weight kg</td>
+                <td class="text-end">
+                    <div class="action-row justify-content-end">
+                        <a asp-action="MemberDetails" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Details</a>
+                        <a asp-action="HealthRecordDetails" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Health</a>
+                        <a asp-action="MemberEdit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                    </div>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
